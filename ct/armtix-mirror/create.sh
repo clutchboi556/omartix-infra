@@ -49,7 +49,11 @@ EOF
 
 say "installing omarchy-artix-mirror and config"
 ct_put "$CTID" /usr/local/bin/omarchy-artix-mirror 755 root:root <"$TOOL"
-ct_put "$CTID" /etc/cron.d/armtix-mirror 644 root:root <"$HERE/files/cron"
+if [[ $CTID == "$MIRROR_CTID" ]]; then
+  ct_put "$CTID" /etc/cron.d/armtix-mirror 644 root:root <"$HERE/files/cron"
+else  # test copy: no hourly 40 GB sync unless you uncomment it
+  sed 's/^[^#]/# test copy, disabled: &/' "$HERE/files/cron" | ct_put "$CTID" /etc/cron.d/armtix-mirror 644 root:root
+fi
 ct_put "$CTID" /etc/logrotate.d/armtix-mirror 644 root:root <"$HERE/files/logrotate"
 ct_put "$CTID" /etc/nginx/sites-available/armtix 644 root:root <"$HERE/files/nginx-armtix"
 ct_run "$CTID" <<'EOF'
