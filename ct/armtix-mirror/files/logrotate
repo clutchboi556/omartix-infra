@@ -1,0 +1,1 @@
+/var/log/armtix-mirror.log { weekly rotate 8 compress missingok notifempty su mirror mirror }
