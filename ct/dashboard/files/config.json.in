@@ -1,0 +1,15 @@
+{
+  "github_owner": "@GITHUB_OWNER@",
+  "listen": "0.0.0.0",
+  "port": 80,
+  "allow_nets": ["192.168.50.0/24", "127.0.0.0/8"],
+  "poll_minutes": 15,
+  "held_alert_hours": 24,
+  "source_fail_polls": 4,
+  "armtix_check_url": "http://192.168.50.162/r2-check.json",
+  "data_dir": "/var/lib/omartix-dashboard",
+  "boxes": @BOXES@,
+  "pin": ["hyprgraphics", "hyprtoolkit", "hyprland-guiutils", "hyprlauncher", "hyprpwcenter",
+          "hyprpaper", "hyprlock", "hypridle", "xdg-desktop-portal-hyprland", "mesa", "linux",
+          "nvidia-open", "nvidia-utils", "pacman", "dinit", "elogind", "glibc", "qt6-base"]
+}

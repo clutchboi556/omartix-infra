@@ -8,6 +8,7 @@ repo, the omarchy-artix checkout and the encrypted secrets bundle
 |---|---|---|
 | autopin: follows upstream Omarchy, pins/rebases the patch series, bumps recipes | CT 116 on pve2 (Artix dinit) | `ct/autopin/create.sh BUNDLE` |
 | Armtix aarch64 mirror: publishes only dbs the Armtix mirrors agree on | CT 117 on pve2 (Debian 13), tailnet `armtix-mirror` | `ct/armtix-mirror/create.sh` |
+| omartix dashboard: version matrix, mirror, CI, boxes; alerts + workflow buttons | CT 120 on pve2 (Debian 13), LAN only + basic auth | `ct/dashboard/create.sh`, `ct/dashboard/deploy.sh`, `box/dashboard-authorize.sh` per box |
 | Package builds + signed repos | GitHub Actions in `omarchy-artix-pkgs` | in that repo |
 | Domain `omartix.org`, R2 bucket `omartix-mirror` | Cloudflare | manual (dashboard) |
 
@@ -23,6 +24,9 @@ workstation and drive pve2 over ssh (`pct`).
 2. pve2 back up (Proxmox install is manual).
 3. `ct/autopin/create.sh omartix-secrets-*.tar.gpg`
 4. `ct/armtix-mirror/create.sh`, then its printed manual steps (Tailscale, first sync).
+5. `ct/dashboard/create.sh && ct/dashboard/deploy.sh`, then
+   `box/dashboard-authorize.sh 120 USER@HOST [notify]` for each box (new keys
+   each rebuild), and the GitHub token (omartix-dashboard README).
 
 Both create scripts refuse to touch an existing container. Passing another
 CTID builds a test copy (with a Proxmox-assigned MAC) next to the live one.
