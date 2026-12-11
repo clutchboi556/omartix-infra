@@ -6,6 +6,11 @@
   "poll_minutes": 15,
   "held_alert_hours": 24,
   "source_fail_polls": 4,
+  "credential_warn_days": 14,
+  "credentials": [
+    {"name": "autofix Claude token", "where": "CT 116 ~autopin/.config/omarchy-artix/claude.token",
+     "expires": "2027-11-26", "note": "claude setup-token made 2026-11-26, valid one year (date approximate)"}
+  ],
   "armtix_check_url": "http://192.168.50.162/r2-check.json",
   "data_dir": "/var/lib/omartix-dashboard",
   "boxes": @BOXES@,
